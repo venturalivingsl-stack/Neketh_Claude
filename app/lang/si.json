@@ -1,0 +1,138 @@
+{
+ "language": "si",
+ "name": "සිංහල",
+ "font": "NSinhala",
+ "planets": {
+  "Sy": "රවි",
+  "Ch": "චන්ද්‍ර",
+  "Ku": "කුජ",
+  "Bu": "බුධ",
+  "Gu": "ගුරු",
+  "Sk": "සිකුරු",
+  "Sa": "ශනි",
+  "Ra": "රාහු",
+  "Ke": "කේතු"
+ },
+ "planet_synonyms": {
+  "Sy": [
+   "සූර්ය",
+   "හිරු"
+  ],
+  "Ch": [
+   "සඳු",
+   "සඳ"
+  ],
+  "Ku": [
+   "අඟහරු",
+   "මංගල"
+  ],
+  "Bu": [
+   "බදා"
+  ],
+  "Gu": [
+   "බ්‍රහස්පති"
+  ],
+  "Sk": [
+   "ශුක්‍ර"
+  ],
+  "Sa": [
+   "සෙනසුරු"
+  ],
+  "Ra": [],
+  "Ke": []
+ },
+ "signs": {
+  "Mesh": "මේෂ",
+  "Vrsh": "වෘෂභ",
+  "Mith": "මිථුන",
+  "Katk": "කටක",
+  "Simh": "සිංහ",
+  "Kany": "කන්‍යා",
+  "Tula": "තුලා",
+  "Vrsc": "වෘශ්චික",
+  "Dhan": "ධනු",
+  "Maka": "මකර",
+  "Kumb": "කුම්භ",
+  "Meen": "මීන"
+ },
+ "nakshatras": {
+  "Aswida": "අස්විද",
+  "Berana": "බෙරණ",
+  "Kethi": "කැති",
+  "Rehena": "රෙහෙණ",
+  "Muwasirasa": "මුවසිරස",
+  "Ada": "අද",
+  "Punarvasa": "පුනාවස",
+  "Pusha": "පුෂ",
+  "Aslisa": "අස්ලිස",
+  "Maa": "මා",
+  "Puwapal": "පුවපල්",
+  "Uthrapal": "උත්‍රපල්",
+  "Hatha": "හත",
+  "Sitha": "සිත",
+  "Saa": "සා",
+  "Visa": "විසා",
+  "Anura": "අනුර",
+  "Deta": "දෙට",
+  "Moola": "මුල",
+  "Puwasala": "පුවසල",
+  "Uthurusala": "උත්‍රසල",
+  "Suvana": "සුවණ",
+  "Denata": "දෙනට",
+  "Siyawasa": "සියාවස",
+  "Puwaputupa": "පුවපුටුප",
+  "Uthrapututupa": "උත්‍රපුටුප",
+  "Revathi": "රේවතී"
+ },
+ "dignity": {
+  "Exalt": "උච්ච",
+  "Debil": "නීච",
+  "MlTri": "මූලත්‍රිකෝණ",
+  "Own": "ස්වක්ෂේත්‍ර",
+  "GrtFr": "අධිමිත්‍ර",
+  "Frnd": "මිත්‍ර",
+  "Neutr": "සම",
+  "Enemy": "ශත්‍රු",
+  "GrtEn": "අධිශත්‍රු"
+ },
+ "months": [
+  "ජනවාරි",
+  "පෙබරවාරි",
+  "මාර්තු",
+  "අප්‍රේල්",
+  "මැයි",
+  "ජූනි",
+  "ජූලි",
+  "අගෝස්තු",
+  "සැප්තැම්බර්",
+  "ඔක්තෝබර්",
+  "නොවැම්බර්",
+  "දෙසැම්බර්"
+ ],
+ "date_format": "{year} {month} {day}",
+ "word_suffixes": [
+  "ගේ",
+  "ට",
+  "යා",
+  "යාගේ",
+  "ගෙන්",
+  "ගෙන",
+  "යි",
+  "ද",
+  "ත්",
+  "යන්",
+  "වරු",
+  "වරුන්"
+ ],
+ "certainty_words": [
+  "නියතයෙන්ම",
+  "අනිවාර්යයෙන්ම",
+  "නොවැළැක්විය හැකි",
+  "සහතිකයෙන්ම",
+  "නිසැකවම"
+ ],
+ "sections": {
+  "lagna": "ලග්නය"
+ },
+ "tone": "Write in warm, clear, respectful Sri Lankan Sinhala as a senior astrologer would speak to a client. Use the honorific 'ඔබ'. Plain words first; a classical term may follow in brackets."
+}

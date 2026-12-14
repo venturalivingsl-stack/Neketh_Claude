@@ -1,0 +1,11 @@
+pyswisseph==2.10.3.2
+fastapi==0.168.0
+uvicorn==0.54.0
+jinja2==3.1.6
+pydantic==2.13.5
+playwright==1.63.0
+pymupdf==2.2
+geonamescache==3.0.2
+tzdata==2026.6
+httpx
+pytest

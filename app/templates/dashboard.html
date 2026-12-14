@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>නැකැත් · Workstation</title>
+<style>
+@font-face{font-family:NSinhala;font-weight:400;src:url(/fonts/noto-sans-sinhala-sinhala-400-normal.woff2) format("woff2")}
+@font-face{font-family:NSinhala;font-weight:700;src:url(/fonts/noto-sans-sinhala-sinhala-700-normal.woff2) format("woff2")}
+@font-face{font-family:NLatin;font-weight:400;src:url(/fonts/noto-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:NLatin;font-weight:600;src:url(/fonts/noto-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:NLatin;font-weight:700;src:url(/fonts/noto-sans-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#0d1226;--panel:#151b36;--panel2:#1b2244;--line:#2a3360;--ink:#eef0f8;--muted:#9aa3c2;--gold:#d4af37;--gold2:#f0d27a;--ok:#2fb56b;--bad:#e5484d;--warn:#f5a524}
+*{box-sizing:border-box}
+body{margin:0;font-family:NLatin,NSinhala,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);background:#0a0e1f}
+header h1{margin:0;font-size:18px;font-weight:700;color:var(--gold2)}
+header h1 span{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+.wrap{display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 53px)}
+aside{border-right:1px solid var(--line);padding:14px;background:#0f1430}
+aside input{width:100%}
+.client{padding:9px 10px;border-radius:8px;cursor:pointer;margin-top:6px;border:1px solid transparent}
+.client:hover{background:var(--panel2)}
+.client.sel{border-color:var(--gold);background:var(--panel2)}
+.client .n{font-weight:600}.client .m{color:var(--muted);font-size:12px;margin-top:2px}
+main{padding:20px 24px;max-width:1150px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:15px;color:var(--gold2);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.f{display:flex;flex-direction:column;gap:5px}
+.f label{font-size:12px;color:var(--muted)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
+input,select{background:#0d132b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:0}
+.place{position:relative}
+.dd{position:absolute;top:100%;left:0;right:0;background:var(--panel2);border:1px solid var(--line);border-radius:8px;z-index:5;max-height:280px;overflow:auto;display:none}
+.dd div{padding:8px 10px;cursor:pointer}.dd div:hover,.dd div.act{background:#26305e}
+.dd small{color:var(--muted)}
+button{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 14px;cursor:pointer}
+button.pri{background:var(--gold);color:#1b1400;border-color:var(--gold);font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.hint{color:var(--muted);font-size:12px}
+.err{background:#3a1218;border:1px solid var(--bad);border-radius:8px;padding:10px 12px;margin-top:12px;display:none}
+.err b{display:block}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12px}
+td.si{font-family:NSinhala}
+.checks div{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.checks .ic{width:20px;font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.spinner{width:16px;height:16px;border:2px solid var(--muted);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:520px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;background:#23305f;color:var(--gold2);font-size:12px}
+.sec{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.sec .top{display:flex;gap:10px;align-items:center}
+.sec .top b{font-size:14px}
+.st{font-size:12px;padding:2px 8px;border-radius:99px;background:#26305e}
+.st.ok{background:#164a2f;color:#9ff0c0}.st.bad{background:#4a1620;color:#ffb3bd}.st.wait{background:#4a3a16;color:#ffe2a0}
+.sec textarea{width:100%;min-height:180px;margin-top:10px;background:#0d132b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:15px/1.7 NSinhala,NLatin,sans-serif}
+.probs{color:#ffb3bd;font-size:12px;margin-top:6px}
+.sec .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#26305e;font-size:12px;flex:none}
+.sec.st-approved{border-color:#2f7a52}.sec.st-failed,.sec.st-checks{border-color:#7a2f3c}
+.sec .cerr{background:#3a1420;border:1px solid #7a2f3c;color:#ffd0d7;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:8px}
+.mergebox{margin-top:16px;padding:14px;border:1px dashed var(--line);border-radius:10px;text-align:center}
+button.big{font-size:16px;padding:12px 22px}
+button.green{background:#13a36b;color:#fff;border-color:#13a36b}
+.builder h2{font-size:18px}
+.pbar-row{display:flex;justify-content:space-between;margin:16px 0 6px;font-size:13px;color:var(--muted)}
+.pbar-row b{color:var(--gold2)}
+.pbar{height:10px;border-radius:99px;background:#1c2448;overflow:hidden}
+.pbar>div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2f6fe0,#d4af37 60%,#1fb36b);transition:width .4s}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.step{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:74px;background:#0f1630}
+.step .t{display:flex;gap:6px;justify-content:space-between;font-size:13px;font-weight:700;line-height:1.45}
+.step .s{font-size:12px;margin-top:6px;color:var(--muted)}
+.step.done,.step.skipped{border-color:#1f7a55}.step.done .s,.step.skipped .s{color:#5fe0a6}
+.step.running,.step.waiting{border-color:#b8902a}.step.running .s,.step.waiting .s{color:#ffd77a}
+.step.failed{border-color:#a23a4b}.step.failed .s{color:#ff9fae}
+.step .ic{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+@media (max-width:1100px){.steps{grid-template-columns:repeat(2,1fr)}}
+button:disabled{opacity:.45;cursor:not-allowed}
+.rule{display:grid;grid-template-columns:150px 1fr 120px;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rule small{color:var(--muted)}
+details summary{cursor:pointer;color:var(--muted);font-size:12px;margin-top:6px}
+pre.facts{font-size:11px;white-space:pre-wrap;color:#b8c0e0;background:#0d132b;padding:8px;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>නැකැත් · Workstation <span>ජන්ම පත්‍ර වාර්තා · localhost · {{VERSION}}</span></h1>
+  <div style="display:flex;gap:8px"><button id="btnRules">Rule meanings · නීති අර්ථ</button><button id="btnSettings">Settings · සැකසුම්</button></div>
+</header>
+<div class="wrap">
+  <aside>
+    <input id="clientSearch" placeholder="සොයන්න · Search clients" aria-label="Search clients">
+    <div class="row" style="margin-top:10px"><button id="btnNew">+ නව සේවාලාභියා · New client</button></div>
+    <div id="clients"></div>
+  </aside>
+  <main>
+    <section class="card">
+      <h2>උපත් විස්තර · Birth details</h2>
+      <div class="grid">
+        <div class="f s3"><label for="name">නම · Name</label><input id="name" autocomplete="off"></div>
+        <div class="f s2"><label for="dob">උපන් දිනය · Date of birth</label><input id="dob" type="date" min="1800-01-01" max="2100-12-31"></div>
+        <div class="f"><label for="tob">වේලාව · Time</label><input id="tob" type="time" step="1"></div>
+        <div class="f s3 place"><label for="place">උපන් ස්ථානය · Place of birth</label>
+          <input id="place" autocomplete="off" placeholder="e.g. Galle, Colombo, Melbourne" aria-autocomplete="list">
+          <div class="dd" id="dd" role="listbox"></div></div>
+        <div class="f"><label for="lat">Latitude (N +)</label><input id="lat" type="number" step="0.0001"></div>
+        <div class="f"><label for="lon">Longitude (E +)</label><input id="lon" type="number" step="0.0001"></div>
+        <div class="f"><label for="tz">Time zone</label><input id="tz" list="tzlist"><datalist id="tzlist"></datalist></div>
+        <div class="f s2"><label for="country">රට · Country</label><input id="country"></div>
+        <div class="f s2"><label for="offset">UTC offset (only if you must override)</label>
+          <input id="offset" type="number" step="0.25" placeholder="automatic from time zone"></div>
+        <div class="f s2"><label for="rdate">වාර්තා දිනය · Report date (dasha & gochara)</label><input id="rdate" type="date"></div>
+        <div class="f s2"><label for="rlang">වාර්තා භාෂාව · Report language</label><select id="rlang"><option value="si">සිංහල</option><option value="en">English</option></select></div>
+      </div>
+      <div class="row">
+        <button id="btnCheck">ගණනය පරීක්ෂා කරන්න · Check chart</button>
+        <button id="btnPdf" class="pri">PDF සාදන්න · Generate PDF</button>
+        <div class="spinner" id="spin"></div>
+        <span class="hint" id="coordHint"></span>
+        <button id="btnSavePlace" title="Save these coordinates as a named place">Save place</button>
+      </div>
+      <div class="err" id="err"></div>
+    </section>
+
+    <section class="card" id="previewCard" style="display:none">
+      <h2>ග්‍රහ ස්ඵුට · Planet positions <span class="pill" id="dashaPill"></span></h2>
+      <table><thead><tr><th></th><th>Degree</th><th>Rashi</th><th>Nakshatra</th><th>Pada</th><th>Star/Sub</th><th>Dignity</th><th>Avastha</th></tr></thead><tbody id="ptab"></tbody></table>
+      <p class="hint">Compare these with your own working before you generate the PDF.</p>
+    </section>
+
+    <section class="card builder" id="bldCard">
+      <h2>📜 පියවරෙන් පියවර පොත සැකසුම · Step-by-step book builder</h2>
+      <p class="hint" style="margin:-4px 0 12px">The book is built on this PC one step at a time: data pages, then each chapter (one writing-service call at a time, 15 s apart), your review, and the final A4 PDF. Chapters already written are kept. Keep this page open: it checks progress every second, so no request waits long enough to time out.</p>
+      <div class="row" style="gap:10px;align-items:center">
+        <a id="bldDl"><button class="green big" id="bldDlBtn" disabled>⤓ PDF පොත බාගත කරන්න</button></a>
+        <button class="pri big" id="bldGo">▶ පියවර 8 සකසා PDF සාදන්න · Build book</button>
+        <button id="bldStop" style="display:none">■ නවත්වන්න · Stop</button>
+        <label class="hint" style="margin-left:8px"><input type="checkbox" id="bldAuto"> Auto-approve chapters that pass every check (skips your review)</label>
+      </div>
+      <div class="pbar-row"><span>පියවර ප්‍රගතිය: <b id="bldCount">0 / 8</b></span><b id="bldPct">0%</b></div>
+      <div class="pbar"><div id="bldBar"></div></div>
+      <div class="steps" id="bldSteps"></div>
+      <div class="hint" id="bldMsg" style="margin-top:8px"></div>
+    </section>
+
+    <section class="card" id="secCard">
+      <h2>පොතේ පරිච්ඡේද · Book chapters <span class="pill">Five chapters · drafted from the engine's facts · you approve</span></h2>
+      <div class="row" style="margin:0 0 6px"><button id="btnWriteAll">Write all remaining</button>
+        <span class="hint" id="writeAllNote">Writes only the chapters not written yet, one at a time, with a 15-second pause between them. Stops at once if the Gemini quota is reached.</span></div>
+      <div id="secList"></div>
+      <div class="mergebox">
+        <button class="pri big" id="btnMerge" disabled>පරිච්ඡේද ඒකාබද්ධ කර PDF සාදන්න · Merge All Chapters &amp; Generate PDF</button>
+        <div class="hint" id="mergeNote">Available when all five chapters are approved.</div>
+      </div>
+      <p class="hint">The writing service never receives the client's name, birth date, time or place. A quota or rate-limit error is never retried automatically: one press uses one request.</p>
+    </section>
+
+    <section class="card" id="pfCard" style="display:none">
+      <h2>පූර්ව පරීක්ෂාව · Preflight</h2>
+      <div class="checks" id="checks"></div>
+      <div class="row"><a id="dl" download><button class="pri" id="btnDl">PDF බාගන්න · Download PDF</button></a>
+        <span class="hint" id="dlName"></span></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlgSettings">
+  <h2 style="margin-top:0;color:var(--gold2);font-size:16px">Report footer · වාර්තා පාදකය</h2>
+  <div class="f"><label for="sAuthor">Astrologer name</label><input id="sAuthor"></div>
+  <div class="f" style="margin-top:10px"><label for="sCred">Credentials</label><input id="sCred"></div>
+  <div class="f" style="margin-top:10px"><label for="sContact">Contact (phone · email · web)</label><input id="sContact"></div>
+  <p class="hint">To use your own cover picture, put a file named cover.jpg in app/assets.</p>
+  <h2 style="color:var(--gold2);font-size:16px;margin:18px 0 8px">Writing service (Gemini API)</h2>
+  <div class="f"><label for="aiKey">Main Gemini API key <span id="aiHint" class="hint"></span></label><input id="aiKey" type="password" autocomplete="off" placeholder="Paste a new key (leave empty to keep the saved key)"></div>
+  <div class="f" style="margin-top:10px"><label for="aiBackup">Backup Gemini API key <span id="aiBackupHint" class="hint"></span></label><input id="aiBackup" type="password" autocomplete="off" placeholder="Paste a backup key, e.g. from another project (leave empty to keep)"></div>
+  <div class="f" style="margin-top:10px"><label>Key to use</label>
+    <div class="row" style="gap:16px"><label><input type="radio" name="aiActive" value="primary" id="aiActP"> Main key</label>
+      <label><input type="radio" name="aiActive" value="backup" id="aiActB"> Backup key</label></div></div>
+  <div class="f" style="margin-top:10px"><label for="aiModel">Model</label><input id="aiModel" list="aiModels" autocomplete="off"><datalist id="aiModels"></datalist></div>
+  <p class="hint">Keys are saved only in the .env file in the Nekath folder on this PC, are never shown again (only the last four characters), and are sent only to the Gemini API. A saved or switched key is used from the next chapter on – no restart needed. Saving a new backup key switches to it.</p>
+  <div class="row"><button class="pri" id="sSave">Save</button><button id="sClose">Close</button></div>
+</dialog>
+
+<dialog id="dlgRules" style="width:860px">
+  <h2 style="margin-top:0;color:var(--gold2);font-size:16px">Rule meanings · නීති අර්ථ</h2>
+  <p class="hint">A rule's meaning is sent to the writing service only after you approve it. Changing a meaning's wording cancels its approval.</p>
+  <div id="rulesList" style="max-height:60vh;overflow:auto"></div>
+  <div class="row"><button id="rulesClose">Close</button></div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let clientId = null, clientsCache = [], ddItems = [], ddIdx = -1;
+
+function showErr(detail){
+  const e = $('err');
+  if(!detail){ e.style.display='none'; e.innerHTML=''; return; }
+  const d = detail.detail || detail;
+  let html = '';
+  if (Array.isArray(d)) { html = '<b>Please check the form fields.</b>' + d.map(x => `<div>${x.loc.slice(-1)[0]}: ${x.msg}</div>`).join(''); }
+  else { html = `<b>${h(d.message_si)}</b>${h(d.message_en)}`; }
+  if (d.code === 'ambiguous_time' && d.options) {
+    html += '<div class="row">' + d.options.map(o => `<button onclick="$('offset').value=${o};showErr();">Use UTC${o>=0?'+':''}${o}</button>`).join('') + '</div>';
+  }
+  e.innerHTML = html; e.style.display = 'block';
+}
+
+async function api(path, opts={}) {
+  const r = await fetch(path, Object.assign({headers:{'Content-Type':'application/json'}}, opts));
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw j;
+  return j;
+}
+
+function payload(){
+  const off = $('offset').value.trim();
+  return {name:$('name').value, dob:$('dob').value, tob:$('tob').value.length===5 ? $('tob').value+':00' : $('tob').value,
+    city:$('place').value, country:$('country').value, lat:parseFloat($('lat').value), lon:parseFloat($('lon').value),
+    tz:$('tz').value.trim(), utc_offset: off==='' ? null : parseFloat(off), report_date:$('rdate').value || null, client_id: clientId, language:$('rlang').value};
+}
+
+function validate(quiet){
+  const p = payload(); const miss = [];
+  if(!p.name.trim()) miss.push('නම · name');
+  if(!p.dob) miss.push('උපන් දිනය · date');
+  if(!p.tob) miss.push('වේලාව · time');
+  if(isNaN(p.lat) || isNaN(p.lon)) miss.push('ස්ථානය · place / coordinates');
+  if(!p.tz) miss.push('time zone');
+  if(miss.length){ if(!quiet) showErr({message_si:'පුරවා නැත: ' + miss.join(', '), message_en:''}); return null; }
+  if(!quiet) showErr(); return p;
+}
+
+function busy(on){ $('spin').style.display = on ? 'block' : 'none'; $('btnPdf').disabled = on; $('btnCheck').disabled = on; }
+
+$('btnCheck').onclick = async () => {
+  const p = validate(); if(!p) return; busy(true);
+  try {
+    const j = await api('/api/preview', {method:'POST', body:JSON.stringify(p)});
+    $('ptab').innerHTML = j.rows.map(r => `<tr><td><b>${r.key}</b></td><td>${r.deg}</td><td>${r.sign_en} <span class="si" style="font-family:NSinhala;color:#9aa3c2">${r.sign_si}</span></td><td>${r.nak_en} <span style="font-family:NSinhala;color:#9aa3c2">${r.nak_si}</span></td><td>${r.pada}</td><td>${r.star}/${r.sub}</td><td>${r.dignity}</td><td>${r.avastha}</td></tr>`).join('');
+    $('dashaPill').textContent = 'Dasha now: ' + j.current_dasha;
+    $('coordHint').textContent = `UTC${j.utc_offset>=0?'+':''}${j.utc_offset} at birth · Lagna ${j.lagna}`;
+    $('previewCard').style.display = 'block';
+    loadTitles();
+  } catch(e){ showErr(e); } finally { busy(false); }
+};
+
+$('btnPdf').onclick = async () => {
+  const p = validate(); if(!p) return; busy(true); $('pfCard').style.display='none';
+  try { showReport(await api('/api/report', {method:'POST', body:JSON.stringify(p)})); }
+  catch(e){ showErr(e); } finally { busy(false); }
+};
+function showReport(j){
+  clientId = j.client_id;
+  $('checks').innerHTML = j.preflight.map(c => `<div><span class="ic ${c.ok?'ok':'bad'}">${c.ok?'✓':'✗'}</span><span>${h(c.check)}</span><span class="hint" style="margin-left:auto">${h(c.detail)}</span></div>`).join('');
+  $('pfCard').style.display = 'block';
+  if (j.ok) { $('dl').href = j.download; $('btnDl').disabled = false; $('dlName').textContent = j.filename + ' · rendered with ' + j.engine; }
+  else { $('dl').removeAttribute('href'); $('btnDl').disabled = true; $('dlName').textContent = 'Fix the failed checks before downloading.'; }
+  loadClients();
+}
+
+// ---------- place search
+let tmr;
+$('place').addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(searchPlace, 180); });
+$('place').addEventListener('keydown', e => {
+  const dd = $('dd'); if(dd.style.display!=='block') return;
+  if(e.key==='ArrowDown'){ ddIdx=Math.min(ddIdx+1, ddItems.length-1); markDd(); e.preventDefault(); }
+  if(e.key==='ArrowUp'){ ddIdx=Math.max(ddIdx-1, 0); markDd(); e.preventDefault(); }
+  if(e.key==='Enter' && ddIdx>=0){ pick(ddItems[ddIdx]); e.preventDefault(); }
+  if(e.key==='Escape'){ dd.style.display='none'; }
+});
+function markDd(){ [...$('dd').children].forEach((c,i)=>c.classList.toggle('act', i===ddIdx)); }
+async function searchPlace(){
+  const q = $('place').value.trim(); if(q.length<2){ $('dd').style.display='none'; return; }
+  ddItems = await api('/api/places?q=' + encodeURIComponent(q)); ddIdx = -1;
+  $('dd').innerHTML = ddItems.map((p,i) => `<div role="option" data-i="${i}">${h(p.label||p.name)} <small>· ${h(p.country)} · ${p.lat.toFixed(4)}, ${p.lon.toFixed(4)} · ${p.tz}${p.src==='user'?' · saved':''}</small></div>`).join('') || '<div class="hint">No match – type coordinates below</div>';
+  $('dd').style.display = 'block';
+  [...$('dd').children].forEach(el => el.onclick = () => { const i = el.dataset.i; if(i!==undefined) pick(ddItems[i]); });
+}
+function pick(p){ $('place').value = p.name; $('lat').value = p.lat; $('lon').value = p.lon; $('tz').value = p.tz; $('country').value = p.country; $('dd').style.display='none'; }
+document.addEventListener('click', e => { if(!e.target.closest('.place')) $('dd').style.display='none'; });
+
+$('btnSavePlace').onclick = async () => {
+  const p = payload();
+  if(!p.city || isNaN(p.lat) || isNaN(p.lon) || !p.tz){ showErr({message_si:'ස්ථානයේ නම, ඛණ්ඩාංක සහ කාල කලාපය අවශ්‍යයි.', message_en:'Enter a place name, coordinates and time zone first.'}); return; }
+  try { await api('/api/places', {method:'POST', body:JSON.stringify({name:p.city, country:p.country, lat:p.lat, lon:p.lon, tz:p.tz})}); $('coordHint').textContent = 'Saved “' + p.city + '” – it will appear first in place search.'; }
+  catch(e){ showErr(e); }
+};
+
+// ---------- clients
+async function loadClients(){ clientsCache = await api('/api/clients'); renderClients(); }
+function renderClients(){
+  const q = $('clientSearch').value.toLowerCase();
+  $('clients').innerHTML = clientsCache.filter(c => c.name.toLowerCase().includes(q)).map(c =>
+    `<div class="client ${c.id===clientId?'sel':''}" data-id="${c.id}"><div class="n">${h(c.name)}</div>
+      <div class="m">${h(c.dob)} ${h(c.tob.slice(0,5))} · ${h(c.city)}${c.last_report?' · last PDF '+c.last_report.slice(0,10):''}</div>
+      <div class="m"><a href="#" data-del="${c.id}" style="color:#e5484d">Delete</a></div></div>`).join('') || '<p class="hint">No saved clients yet.</p>';
+  document.querySelectorAll('.client').forEach(el => el.onclick = ev => {
+    if(ev.target.dataset.del){ ev.preventDefault(); if(confirm('Delete this client and all their reports?')) api('/api/clients/'+ev.target.dataset.del,{method:'DELETE'}).then(()=>{ if(clientId===ev.target.dataset.del) newClient(); loadClients(); }); return; }
+    openClient(clientsCache.find(c => c.id === el.dataset.id));
+  });
+}
+function openClient(c){
+  clientId = c.id; $('name').value=c.name; $('dob').value=c.dob; $('tob').value=c.tob; $('place').value=c.city||'';
+  $('country').value=c.country||''; $('lat').value=c.lat; $('lon').value=c.lon; $('tz').value=c.tz; $('offset').value = c.utc_offset ?? '';
+  $('previewCard').style.display='none'; $('pfCard').style.display='none'; showErr(); $('coordHint').textContent=''; renderClients(); loadSections();
+}
+function newClient(){ clientId=null; ['name','dob','tob','place','country','lat','lon','offset'].forEach(i=>$(i).value=''); $('tz').value='Asia/Colombo';
+  $('previewCard').style.display='none'; $('pfCard').style.display='none'; showErr(); $('coordHint').textContent=''; renderClients(); loadSections(); }
+$('btnNew').onclick = newClient;
+$('clientSearch').oninput = renderClients;
+
+
+// ---------- book chapters: five independent cards
+const CHAPTERS = ['ch1','ch2','ch3','ch4','ch5'];
+const PAUSE_MS = window.NEKATH_PAUSE_MS ?? 15000;      // between chapters in "Write all remaining"
+let secState = {};          // per chapter, from the server: {status, text, problems, approved, title}
+let uiState = {};           // per chapter, this page only: {busy, error, dirty}
+let chapterTitles = {};
+
+function cardState(id){
+  const x = secState[id], u = uiState[id] || {};
+  if (u.busy) return {key:'busy', label:'writing…', cls:'wait'};
+  if (u.error) return {key:'failed', label:'failed – see message', cls:'bad'};
+  if (!x || !x.text) return {key:'none', label:'not written', cls:'wait'};
+  if (u.dirty) return {key:'edited', label:'edited – press Approve', cls:'wait'};
+  if (x.approved) return {key:'approved', label:'approved ✓', cls:'ok'};
+  if (x.status === 'needs_manual') return {key:'checks', label:'written – failed checks: edit or Retry', cls:'bad'};
+  if (x.status === 'manual') return {key:'written', label:'written by you – awaiting approval', cls:'wait'};
+  return {key:'written', label:'written – awaiting approval', cls:'wait'};
+}
+function titleOf(id, i){ return (secState[id] && secState[id].title) || chapterTitles[id] || `Chapter ${i+1} – enter the birth details to see its title`; }
+
+function renderSections(){
+  $('secList').innerHTML = CHAPTERS.map((id, i) => { const x = secState[id], u = uiState[id] || {}, st = cardState(id); return `
+    <div class="sec st-${st.key}" id="sec-${id}" data-state="${st.key}">
+      <div class="top"><span class="num">${i+1}</span><b>${h(titleOf(id, i))}</b><span class="st ${st.cls}">${h(st.label)}</span>
+        <span style="margin-left:auto"></span>
+        <button data-w="${id}" ${u.busy?'disabled':''}>${x && x.text ? 'Retry' : 'Write'}</button>
+        <button class="pri" data-a="${id}" ${u.busy || !(x && x.text) && !u.dirty ? 'disabled' : ''}>Approve</button></div>
+      ${u.error ? `<div class="cerr">${h(u.error)}</div>` : ''}
+      ${x && x.problems && x.problems.length ? `<div class="probs">${x.problems.map(h).join('<br>')}</div>` : ''}
+      <textarea id="txt-${id}" placeholder="The draft appears here. Lines starting with ### are subheadings. Edit freely, then Approve. You can also write the chapter yourself.">${h(x?x.text:'')}</textarea>
+      ${x && x.facts ? `<details><summary>Facts sent to the writing service (no personal data)</summary><pre class="facts">${h(JSON.stringify(x.facts,null,1))}</pre></details>` : ''}
+    </div>`; }).join('');
+  document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => writeOne(b.dataset.w, true));
+  document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => approveSection(b.dataset.a));
+  CHAPTERS.forEach(id => { const t = $('txt-'+id); t.oninput = () => {
+    uiState[id] = Object.assign(uiState[id]||{}, {dirty:true});
+    const card = $('sec-'+id), st = cardState(id);
+    card.className = `sec st-${st.key}`; card.dataset.state = st.key;
+    card.querySelector('.st').className = `st ${st.cls}`; card.querySelector('.st').textContent = st.label;
+    card.querySelector('[data-a]').disabled = !t.value.trim(); updateMerge(); }; });
+  updateMerge();
+}
+function updateMerge(){
+  const done = CHAPTERS.filter(id => cardState(id).key === 'approved');
+  const busy = CHAPTERS.some(id => (uiState[id]||{}).busy);
+  $('btnMerge').disabled = done.length < 5 || busy;
+  $('mergeNote').textContent = done.length === 5 ? 'All five chapters approved. The book will print the data pages, then chapters 1–5 in order.'
+    : `Approved ${done.length} of 5. Waiting for: ` + CHAPTERS.filter(id => !done.includes(id)).map(id => 'chapter ' + id.slice(2)).join(', ') + '.';
+}
+async function loadTitles(){
+  const p = validate(true); if(!p) return;
+  try { (await api('/api/chapters/titles', {method:'POST', body:JSON.stringify(p)})).forEach(t => chapterTitles[t.id] = t.title); renderSections(); if(!job) renderJob(); } catch(e){}
+}
+async function loadSections(){
+  secState = {}; uiState = {}; chapterTitles = {}; loadTitles();
+  if(clientId){ try { (await api(`/api/sections?client_id=${clientId}&language=${$('rlang').value}`)).forEach(r => { if (CHAPTERS.includes(r.section)) secState[r.section] = r; }); } catch(e){} }
+  renderSections();
+}
+function errorText(e){
+  const d = (e && e.detail) || e || {};
+  if (d.kind === 'rate_limited') return `${d.message_en || 'Gemini quota reached.'}${d.retry_after ? '' : ''}  (${d.message_si || ''})`;
+  return [d.message_en, d.message_si].filter(Boolean).join('  ·  ') || 'The chapter could not be written.';
+}
+// Writes ONE chapter: one press = one request (plus at most two fact-check retries). Never touches other cards.
+async function writeOne(id, ask){
+  const p = validate(); if(!p) return {ok:false};
+  const x = secState[id];
+  if (ask && x && x.text && !confirm(`Replace the current draft of chapter ${id.slice(2)}? The other chapters are not affected.`)) return {ok:false};
+  uiState[id] = {busy:true}; renderSections();
+  try {
+    const j = await api(`/api/sections/${id}/write`, {method:'POST', body:JSON.stringify(Object.assign(p, clientId ? {client_id: clientId} : {}))});
+    clientId = j.client_id;
+    secState[id] = {status:j.status, text:j.text, problems:j.problems, facts:j.facts_sent, approved:0, title:j.title};
+    if (j.title) chapterTitles[id] = j.title;
+    uiState[id] = j.service_error ? {error: j.service_error.message} : {};
+    renderSections(); loadClients();
+    return {ok:true, rateLimited: !!(j.service_error && j.service_error.kind === 'rate_limited')};
+  } catch(e){
+    uiState[id] = {error: errorText(e)}; renderSections();
+    const d = (e && e.detail) || {};
+    return {ok:false, rateLimited: d.kind === 'rate_limited'};
+  }
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function writeAll(){
+  const todo = CHAPTERS.filter(id => !(secState[id] && secState[id].text));
+  const b = $('btnWriteAll'), note = $('writeAllNote'), done = [];
+  if (!todo.length){ note.textContent = 'All five chapters are already written. Use Retry on a card to rewrite just that chapter.'; return; }
+  b.disabled = true;
+  for (let i = 0; i < todo.length; i++){
+    const id = todo[i];
+    if (i > 0){ for (let s = Math.round(PAUSE_MS/1000); s > 0; s--){ note.textContent = `Waiting ${s} s before chapter ${id.slice(2)} (avoids the per-minute limit)…`; await sleep(1000); }
+                if (PAUSE_MS % 1000) await sleep(PAUSE_MS % 1000); }
+    note.textContent = `Writing chapter ${id.slice(2)}…`;
+    const r = await writeOne(id, false);
+    if (r.ok) done.push(id.slice(2));
+    if (!r.ok || r.rateLimited){
+      note.textContent = (r.rateLimited ? 'Stopped: the Gemini quota was reached. ' : `Stopped: chapter ${id.slice(2)} could not be written. `)
+        + (done.length ? `Completed: chapter ${done.join(', ')}. ` : 'No chapters completed. ')
+        + 'See the message on the card; nothing was retried.';
+      b.disabled = false; return;
+    }
+  }
+  note.textContent = `Done: wrote chapter ${done.join(', ')}. Read and approve each one.`;
+  b.disabled = false;
+}
+async function approveSection(id){
+  if(!clientId){ showErr({message_si:'පළමුව සේවාලාභියා සුරකින්න.', message_en:'Write a chapter or generate the PDF once first, so the client is saved.'}); return; }
+  const text = $('txt-'+id).value.trim(); if(!text){ showErr({message_si:'පෙළ හිස්ය.', message_en:'The chapter is empty.'}); return; }
+  const title = (secState[id]&&secState[id].title) || chapterTitles[id] || null;
+  await api(`/api/sections/${id}/approve`, {method:'POST', body:JSON.stringify({client_id:clientId, language:$('rlang').value, text, title})});
+  secState[id] = Object.assign(secState[id]||{}, {text, approved:1, title}); uiState[id] = {}; renderSections();
+}
+$('rlang').onchange = loadSections;
+$('btnWriteAll').onclick = writeAll;
+$('btnMerge').onclick = async () => {
+  const p = validate(); if(!p) return; busy(true); $('btnMerge').disabled = true; $('pfCard').style.display='none';
+  try { showReport(await api('/api/book', {method:'POST', body:JSON.stringify(Object.assign(p, {client_id: clientId}))})); }
+  catch(e){ showErr(e); } finally { busy(false); updateMerge(); }
+};
+
+// ---------- step-by-step book builder
+let job = null, jobTimer = null;
+const STEP_PLACEHOLDER = ['දත්ත පිටු: ජන්ම පත්‍රය, සටහන් සහ දශා වගු','පරිච්ඡේදය 1','පරිච්ඡේදය 2','පරිච්ඡේදය 3','පරිච්ඡේදය 4','පරිච්ඡේදය 5','ජ්‍යෝතිෂවේදියාගේ සමාලෝචනය සහ අනුමැතිය','ඒකාබද්ධ කර PDF පොත සෑදීම'];
+function fmtMs(ms){ if(ms==null) return ''; if(ms < 1000) return `${ms}ms`; const s = ms/1000; return s < 90 ? `${s.toFixed(1)}s` : `${Math.floor(s/60)}m ${String(Math.round(s%60)).padStart(2,'0')}s`; }
+function stepLine(st){
+  switch(st.status){
+    case 'done': return `සම්පූර්ණයි ✓ (${fmtMs(st.ms)})` + (st.message && !/ready|passed|approved/.test(st.message) ? ` – ${st.message}` : '');
+    case 'skipped': return 'කලින් ලියා ඇත ✓';
+    case 'running': return 'සකසමින්… ' + (st.message||'');
+    case 'waiting': return st.message || 'බලාපොරොත්තුවෙන්';
+    case 'failed': return 'අසාර්ථකයි ✗ ' + (st.ms!=null ? `(${fmtMs(st.ms)})` : '');
+    case 'stopped': return 'නවත්වන ලදී';
+    default: return 'බලාපොරොත්තුවෙන්';
+  }
+}
+function renderJob(){
+  const steps = job ? job.steps : STEP_PLACEHOLDER.map((t,i)=>({n:i+1, title:(i>=1&&i<=5&&chapterTitles['ch'+i])||t, status:'pending'}));
+  const done = steps.filter(s => s.status==='done' || s.status==='skipped').length;
+  $('bldCount').textContent = `${done} / 8`; $('bldPct').textContent = Math.round(done*100/8) + '%'; $('bldBar').style.width = (done*100/8) + '%';
+  $('bldSteps').innerHTML = steps.map(st => `<div class="step ${st.status}" data-step="${st.n}">
+     <div class="t"><span>${st.n}. ${h(st.title)}</span><span class="ic">${st.status==='done'||st.status==='skipped'?'✓':st.status==='failed'?'✗':st.status==='running'?'…':''}</span></div>
+     <div class="s">${h(stepLine(st))}</div></div>`).join('');
+  const running = job && job.state === 'running';
+  $('bldGo').disabled = running; $('bldStop').style.display = running ? '' : 'none';
+  document.querySelectorAll('[data-w],#btnWriteAll,#btnMerge').forEach(b => { if(running) b.disabled = true; });
+  let msg = '';
+  if (job){
+    if (job.state === 'running') msg = 'Building… you can watch each step here.';
+    if (job.state === 'needs_review') msg = 'The chapters are written. Read and approve each one below (or tick Auto-approve), then press Build again – written chapters are kept.';
+    if (job.state === 'failed') msg = 'Stopped at step ' + (job.failed_step!=null ? job.failed_step+1 : '?') + ': ' + ((job.error && (job.error.message_en||job.error.message)) || 'see the step') + '  Press Build to continue from there – finished steps are kept.';
+    if (job.state === 'stopped') msg = 'Stopped. Press Build to continue – finished steps are kept.';
+    if (job.state === 'done') msg = 'The book is ready. Every check passed.';
+  }
+  $('bldMsg').textContent = msg;
+}
+async function pollJob(){
+  try { job = await api(`/api/book/jobs/${job.id}`); } catch(e){ clearInterval(jobTimer); return; }
+  if (job.client_id) clientId = job.client_id;
+  renderJob();
+  if (job.state !== 'running'){
+    clearInterval(jobTimer); jobTimer = null;
+    await loadSections(); renderJob();
+    if (job.report){ showReport(job.report); if (job.report.ok){ $('bldDl').href = job.report.download; $('bldDlBtn').disabled = false; } }
+  }
+}
+$('bldGo').onclick = async () => {
+  const p = validate(); if(!p) return;
+  $('bldDlBtn').disabled = true; $('bldDl').removeAttribute('href');
+  try {
+    job = await api('/api/book/build', {method:'POST', body:JSON.stringify(Object.assign(p, {auto_approve: $('bldAuto').checked}, clientId ? {client_id: clientId} : {}))});
+    renderJob(); jobTimer = setInterval(pollJob, 1000);
+  } catch(e){ showErr(e); }
+};
+$('bldStop').onclick = async () => { if(job) await api(`/api/book/jobs/${job.id}/stop`, {method:'POST'}); };
+renderJob();
+
+// ---------- rule meanings
+$('btnRules').onclick = async () => { await loadRules(); $('dlgRules').showModal(); };
+$('rulesClose').onclick = () => $('dlgRules').close();
+async function loadRules(){
+  const rs = await api('/api/rules');
+  $('rulesList').innerHTML = rs.map(r => `<div class="rule"><div><b>${h(r.id)}</b><br><small>${h(r.source)}</small></div><div>${h(r.meaning)}</div>
+    <div><label><input type="checkbox" data-r="${h(r.id)}" ${r.approved?'checked':''}> approved</label>${r.approved_on?`<br><small>${h(r.approved_on)}</small>`:''}</div></div>`).join('');
+  document.querySelectorAll('[data-r]').forEach(cb => cb.onchange = async () => { await api(`/api/rules/${encodeURIComponent(cb.dataset.r)}/approve`, {method:'POST', body:JSON.stringify({approved:cb.checked})}); loadRules(); });
+}
+
+// ---------- settings
+$('btnSettings').onclick = async () => { const s = await api('/api/settings'); $('sAuthor').value=s.author||''; $('sCred').value=s.credentials||''; $('sContact').value=s.contact||'';
+  const a = await api('/api/ai-settings'); fillAi(a); $('dlgSettings').showModal(); };
+function fillAi(a){
+  $('aiModels').innerHTML = a.models.map(m=>`<option value="${m}">`).join(''); $('aiModel').value = a.model; $('aiKey').value=''; $('aiBackup').value='';
+  $('aiHint').textContent = a.primary_set ? `(saved ${a.primary_hint}${a.key_source==='environment' && a.active_key==='primary'?', from Windows environment':''})` : '(not set)';
+  $('aiBackupHint').textContent = a.backup_set ? `(saved ${a.backup_hint})` : '(not set)';
+  $('aiActP').checked = a.active_key !== 'backup'; $('aiActB').checked = a.active_key === 'backup'; $('aiActB').disabled = !a.backup_set;
+}
+$('sClose').onclick = () => $('dlgSettings').close();
+$('sSave').onclick = async () => { await api('/api/settings',{method:'POST', body:JSON.stringify({author:$('sAuthor').value, credentials:$('sCred').value, contact:$('sContact').value})});
+  const backup = $('aiBackup').value.trim() || null;
+  const active = backup ? 'backup' : (document.querySelector('input[name=aiActive]:checked')||{}).value || null;
+  try { fillAi(await api('/api/ai-settings',{method:'POST', body:JSON.stringify({api_key:$('aiKey').value||null, model:$('aiModel').value, backup_key:backup, active_key:active})})); $('dlgSettings').close(); }
+  catch(e){ showErr(e); } };
+
+(async () => {
+  $('rdate').value = new Date().toISOString().slice(0,10); $('tz').value = 'Asia/Colombo';
+  const tzs = await api('/api/timezones'); $('tzlist').innerHTML = tzs.map(t => `<option value="${t}">`).join('');
+  loadClients(); loadSections();
+})();
+</script>
+</body>
+</html>

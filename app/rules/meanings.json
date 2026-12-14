@@ -1,0 +1,203 @@
+{
+ "status_note": "Draft meanings: nothing reaches the AI or a PDF until approved in the dashboard.",
+ "rules": [
+  {
+   "id": "lagna.sign.Mesh",
+   "source": "Classical Lagna descriptions (Saravali / Phaladeepika)",
+   "meaning": "Energetic and enterprising; quick to act and to start new things; independent, with natural leadership; patience has to be learned.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.sign.Vrsh",
+   "source": "Classical Lagna descriptions (Saravali / Phaladeepika)",
+   "meaning": "Steady, patient and persistent; values security, comfort and beauty; loyal; can be slow to change course.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.sign.Mith",
+   "source": "Classical Lagna descriptions (Saravali / Phaladeepika)",
+   "meaning": "Curious, communicative and adaptable; quick intellect and many interests; needs focus to finish what is begun.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.sign.Katk",
+   "source": "Classical Lagna descriptions (Saravali / Phaladeepika)",
+   "meaning": "Sensitive, caring and protective; strongly attached to home, mother and family; intuitive, with changing moods.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.sign.Simh",
+   "source": "Classical Lagna descriptions (Saravali / Phaladeepika)",
+   "meaning": "Dignified, confident and generous; seeks respect and recognition; natural authority; pride needs watching.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.sign.Kany",
+   "source": "Classical Lagna descriptions (Saravali / Phaladeepika)",
+   "meaning": "Analytical, practical and methodical; attentive to detail and service-minded; inclined to worry.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.sign.Tula",
+   "source": "Classical Lagna descriptions (Saravali / Phaladeepika)",
+   "meaning": "Balanced, diplomatic and sociable; strong sense of fairness and beauty; values partnership; decisions can take time.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.sign.Vrsc",
+   "source": "Classical Lagna descriptions (Saravali / Phaladeepika)",
+   "meaning": "Intense, determined and private; resilient under pressure; probing mind; feelings run deep.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.sign.Dhan",
+   "source": "Classical Lagna descriptions (Saravali / Phaladeepika)",
+   "meaning": "Principled, optimistic and independent; drawn to learning, teaching, belief and travel; speaks frankly.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.sign.Maka",
+   "source": "Classical Lagna descriptions (Saravali / Phaladeepika)",
+   "meaning": "Disciplined, responsible and ambitious; patient and practical; progress comes steadily through sustained effort, often more in later years.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.sign.Kumb",
+   "source": "Classical Lagna descriptions (Saravali / Phaladeepika)",
+   "meaning": "Independent thinker with humanitarian ideals; systematic and unconventional; reserved in showing feelings.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.sign.Meen",
+   "source": "Classical Lagna descriptions (Saravali / Phaladeepika)",
+   "meaning": "Compassionate, imaginative and spiritual; adaptable and sensitive to surroundings; benefits from firm boundaries.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.lord_in_house.1",
+   "source": "BPHS, effects of the Lagna lord in the houses",
+   "meaning": "Self-reliant; a strong sense of self; progress through one's own effort and initiative.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.lord_in_house.2",
+   "source": "BPHS, effects of the Lagna lord in the houses",
+   "meaning": "Life focused on family, savings and speech; wealth built through personal effort.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.lord_in_house.3",
+   "source": "BPHS, effects of the Lagna lord in the houses",
+   "meaning": "Courageous and enterprising; active in communication, short travel and skills; self-effort brings results; ties with siblings matter.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.lord_in_house.4",
+   "source": "BPHS, effects of the Lagna lord in the houses",
+   "meaning": "Attached to home, mother, land and comforts; seeks inner contentment; property and education are emphasised.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.lord_in_house.5",
+   "source": "BPHS, effects of the Lagna lord in the houses",
+   "meaning": "Intelligent and creative; connected with children, learning and good counsel; benefits from past merit.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.lord_in_house.6",
+   "source": "BPHS, effects of the Lagna lord in the houses",
+   "meaning": "Life involves service, competition and discipline; able to overcome opponents; health routine and debts need care.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.lord_in_house.7",
+   "source": "BPHS, effects of the Lagna lord in the houses",
+   "meaning": "Life shaped by partnerships, marriage and dealings with the public; may live or work away from the birthplace.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.lord_in_house.8",
+   "source": "BPHS, effects of the Lagna lord in the houses",
+   "meaning": "Life brings transformations and periods of sudden change; interest in research and hidden subjects; health needs attention.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.lord_in_house.9",
+   "source": "BPHS, effects of the Lagna lord in the houses",
+   "meaning": "Fortunate and principled; guided by teachers, father or elders; inclined to belief, higher learning and long journeys.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.lord_in_house.10",
+   "source": "BPHS, effects of the Lagna lord in the houses",
+   "meaning": "Career-oriented; status and recognition come through work and responsibility.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.lord_in_house.11",
+   "source": "BPHS, effects of the Lagna lord in the houses",
+   "meaning": "Gains through friends, networks and elder siblings; ambitions tend to be fulfilled.",
+   "approved_by": null
+  },
+  {
+   "id": "lagna.lord_in_house.12",
+   "source": "BPHS, effects of the Lagna lord in the houses",
+   "meaning": "Expenses, foreign lands and spiritual interests feature; care with spending and rest is needed; may settle away from home.",
+   "approved_by": null
+  },
+  {
+   "id": "dignity.Exalt",
+   "source": "BPHS dignity",
+   "meaning": "Works at full strength; its results come readily.",
+   "approved_by": null
+  },
+  {
+   "id": "dignity.MlTri",
+   "source": "BPHS dignity",
+   "meaning": "Strong and well placed; dependable results.",
+   "approved_by": null
+  },
+  {
+   "id": "dignity.Own",
+   "source": "BPHS dignity",
+   "meaning": "Strong and at ease; protects the matters it rules.",
+   "approved_by": null
+  },
+  {
+   "id": "dignity.GrtFr",
+   "source": "BPHS dignity",
+   "meaning": "Well supported; results come with help from others.",
+   "approved_by": null
+  },
+  {
+   "id": "dignity.Frnd",
+   "source": "BPHS dignity",
+   "meaning": "Comfortable; results come with moderate ease.",
+   "approved_by": null
+  },
+  {
+   "id": "dignity.Neutr",
+   "source": "BPHS dignity",
+   "meaning": "Average strength; results depend on effort and timing.",
+   "approved_by": null
+  },
+  {
+   "id": "dignity.Enemy",
+   "source": "BPHS dignity",
+   "meaning": "Under strain; results come after delays and effort.",
+   "approved_by": null
+  },
+  {
+   "id": "dignity.GrtEn",
+   "source": "BPHS dignity",
+   "meaning": "Under heavy strain; results need patience and remedies.",
+   "approved_by": null
+  },
+  {
+   "id": "dignity.Debil",
+   "source": "BPHS dignity",
+   "meaning": "Weak by sign; results are delayed or come through struggle unless cancelled.",
+   "approved_by": null
+  }
+ ]
+}

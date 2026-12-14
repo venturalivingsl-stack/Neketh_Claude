@@ -1,0 +1,131 @@
+{
+ "language": "en",
+ "name": "English",
+ "font": "NLatin",
+ "planets": {
+  "Sy": "the Sun",
+  "Ch": "the Moon",
+  "Ku": "Mars",
+  "Bu": "Mercury",
+  "Gu": "Jupiter",
+  "Sk": "Venus",
+  "Sa": "Saturn",
+  "Ra": "Rahu",
+  "Ke": "Ketu"
+ },
+ "planet_synonyms": {
+  "Sy": [
+   "Surya",
+   "Ravi"
+  ],
+  "Ch": [
+   "Chandra"
+  ],
+  "Ku": [
+   "Kuja",
+   "Mangala"
+  ],
+  "Bu": [
+   "Budha"
+  ],
+  "Gu": [
+   "Guru",
+   "Brihaspati"
+  ],
+  "Sk": [
+   "Shukra",
+   "Sukra"
+  ],
+  "Sa": [
+   "Shani",
+   "Sani"
+  ],
+  "Ra": [],
+  "Ke": []
+ },
+ "signs": {
+  "Mesh": "Aries (Mesha)",
+  "Vrsh": "Taurus (Vrishabha)",
+  "Mith": "Gemini (Mithuna)",
+  "Katk": "Cancer (Kataka)",
+  "Simh": "Leo (Simha)",
+  "Kany": "Virgo (Kanya)",
+  "Tula": "Libra (Tula)",
+  "Vrsc": "Scorpio (Vrischika)",
+  "Dhan": "Sagittarius (Dhanu)",
+  "Maka": "Capricorn (Makara)",
+  "Kumb": "Aquarius (Kumbha)",
+  "Meen": "Pisces (Meena)"
+ },
+ "nakshatras": {
+  "Aswida": "Aswida",
+  "Berana": "Berana",
+  "Kethi": "Kethi",
+  "Rehena": "Rehena",
+  "Muwasirasa": "Muwasirasa",
+  "Ada": "Ada",
+  "Punarvasa": "Punarvasa",
+  "Pusha": "Pusha",
+  "Aslisa": "Aslisa",
+  "Maa": "Maa",
+  "Puwapal": "Puwapal",
+  "Uthrapal": "Uthrapal",
+  "Hatha": "Hatha",
+  "Sitha": "Sitha",
+  "Saa": "Saa",
+  "Visa": "Visa",
+  "Anura": "Anura",
+  "Deta": "Deta",
+  "Moola": "Moola",
+  "Puwasala": "Puwasala",
+  "Uthurusala": "Uthurusala",
+  "Suvana": "Suvana",
+  "Denata": "Denata",
+  "Siyawasa": "Siyawasa",
+  "Puwaputupa": "Puwaputupa",
+  "Uthrapututupa": "Uthrapututupa",
+  "Revathi": "Revathi"
+ },
+ "dignity": {
+  "Exalt": "exalted",
+  "Debil": "debilitated",
+  "MlTri": "in its moolatrikona sign",
+  "Own": "in its own sign",
+  "GrtFr": "in a great friend's sign",
+  "Frnd": "in a friend's sign",
+  "Neutr": "in a neutral sign",
+  "Enemy": "in an enemy's sign",
+  "GrtEn": "in a great enemy's sign"
+ },
+ "months": [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December"
+ ],
+ "date_format": "{day} {month} {year}",
+ "word_suffixes": [
+  "'s",
+  "s"
+ ],
+ "certainty_words": [
+  "definitely",
+  "certainly",
+  "inevitably",
+  "guaranteed",
+  "without doubt",
+  "will surely"
+ ],
+ "sections": {
+  "lagna": "Ascendant (Lagna)"
+ },
+ "tone": "Write in warm, clear, respectful British English as a senior astrologer would speak to a client. Plain words first; a classical term may follow in brackets."
+}
